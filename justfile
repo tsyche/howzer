@@ -2,7 +2,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # List available project commands.
 default:
-    just --list
+    @just --list
 
 # Install Flutter dependencies.
 setup:

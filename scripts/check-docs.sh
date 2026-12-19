@@ -17,7 +17,8 @@ markdown_files=()
 while IFS= read -r -d '' file; do
   markdown_files+=("${file#./}")
 done < <(find . \
-  \( -name .git -o -name node_modules -o -name .next -o -name dist -o -name build \) -prune -o \
+  \( -name .git -o -name node_modules -o -name .next -o -name dist -o -name build \
+     -o -name test-results -o -name playwright-report -o -name coverage \) -prune -o \
   -type f -name '*.md' -print0)
 
 if [[ -f AGENTS.md && -f CLAUDE.md ]] && ! cmp -s AGENTS.md CLAUDE.md; then
